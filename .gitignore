@@ -1,0 +1,5 @@
+.venv/
+__pycache__/
+.idea/
+sort_log.json
+pending_plan.json
