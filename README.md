@@ -55,19 +55,23 @@
 ```
 python -m venv .venv
 .venv\Scripts\activate
-pip install "mcp[cli]" Pillow hachoir pyluach
+pip install -e ".[dev]"
 ```
+
+הפקודה מתקינה את כל התלויות מתוך `pyproject.toml` (כולל `pytest` לבדיקות).
+אפשרות חלופית, בלי התקנת הפרויקט עצמו: `pip install -r requirements.txt`.
 
 ## הגדרות לפני הרצה
 
-ב-`sorter.py`:
+ההגדרות נקראות ממשתני סביבה, כך שאין נתיבים אישיים בקוד:
 
-```python
-OUTPUT_ROOT = Path(r"C:\Users\1\Pictures\תמונות")   # לאן מסדרים
-ALLOWED_INPUT_ROOTS = [                              # מאילו תיקיות מותר לקרוא
-    Path(r"C:\Users\1\Pictures"),
-]
-```
+| משתנה | משמעות | ברירת מחדל |
+|---|---|---|
+| `PHOTO_OUTPUT_ROOT` | לאן מסדרים את הקבצים | `~\Pictures\SortedPhotos` |
+| `PHOTO_ALLOWED_INPUTS` | תיקיות קלט מותרות (כמה נתיבים מפרידים ב-`;`) | `~\Pictures` |
+
+ב-Claude Desktop מגדירים אותם בבלוק `env` של השרת (ראו הדוגמה בקטע החיבור).
+ב-Inspector: `$env:PHOTO_ALLOWED_INPUTS="..."` ב-PowerShell לפני ההרצה.
 
 ## בדיקה ב-MCP Inspector
 
@@ -86,7 +90,11 @@ npx @modelcontextprotocol/inspector .\.venv\Scripts\python.exe main.py
   "mcpServers": {
     "photo-sorter": {
       "command": "C:\\נתיב\\לפרויקט\\.venv\\Scripts\\python.exe",
-      "args": ["C:\\נתיב\\לפרויקט\\main.py"]
+      "args": ["C:\\נתיב\\לפרויקט\\main.py"],
+        "env": {
+    "PHOTO_OUTPUT_ROOT": "C:\\Users\\1\\תמר\\outputPictures",
+    "PHOTO_ALLOWED_INPUTS": "C:\\Users\\1\\תמר\\test_pictures;C:\\Users\\1\\תמר\\test_copy"
+  }
     }
   }
 }
@@ -104,14 +112,24 @@ npx @modelcontextprotocol/inspector .\.venv\Scripts\python.exe main.py
 
 > אשרתי, תבצעי
 
+## בדיקות אוטומטיות
+
+הלוגיקה ב-`sorter.py` נבדקת עם `pytest`. הבדיקות רצות על תיקיות זמניות ולא נוגעות בתמונות אמיתיות.
+
+```
+python -m pytest -v
+```
+
+הבדיקות מכסות: קריאת תאריך משם קובץ, דחיית תאריכים לא סבירים, שמות תיקיות (חודש לועזי ושנה עברית), מניעת דריסה, קיבוץ לאירועים לפי פער זמן, סידור וביטול, והגבלת נתיבים (כולל ניסיון עקיפה עם `..`).
 ## מבנה הפרויקט
 
 ```
-main.py      ← הגדרת השרת והכלים
-sorter.py    ← הלוגיקה: קריאת תאריכים, בניית תוכנית, העברה וביטול
+main.py               ← הגדרת השרת והכלים
+sorter.py             ← הלוגיקה: תאריכים, בניית תוכנית, העברה וביטול
+tests/test_sorter.py  ← בדיקות אוטומטיות (pytest)
+requirements.txt      ← ספריות נדרשות
 sort_log.json, pending_plan.json   ← נוצרים אוטומטית (לוג וביטול, תוכנית ממתינה)
 ```
-
 ## מגבלות
 
 - השרת סומך על תאריך הצילום שבקובץ. אם השעון במצלמה היה שגוי, הסידור ישקף את התאריך השגוי.

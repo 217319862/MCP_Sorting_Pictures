@@ -2,3 +2,4 @@ mcp
 Pillow
 hachoir
 pyluach
+pytest

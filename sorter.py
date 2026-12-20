@@ -10,14 +10,21 @@ from hachoir.metadata import extractMetadata
 from pyluach import dates
 import re
 from datetime import date, datetime, timedelta
+import os
 # ← כאן משנים לנתיב של תיקיית היעד אצלך
-OUTPUT_ROOT = Path(r"C:\Users\1\תמר\outputPictures")
-# רק תיקיות אלה מותרות כקלט. משנים לנתיבים שלך.
-ALLOWED_INPUT_ROOTS = [
-    Path(r"C:\Users\1\תמר\test_pictures"),
-    Path(r"C:\Users\1\תמר\tests_pictures_copy"),
+# ---------- הגדרות (מגיעות ממשתני סביבה, עם ברירות מחדל כלליות) ----------
 
-    Path(r"C:\Users\1\Pictures"),
+# לאן מסדרים את הקבצים
+OUTPUT_ROOT = Path(os.environ.get(
+    "PHOTO_OUTPUT_ROOT",
+    str(Path.home() / "Pictures" / "SortedPhotos")))
+
+# מאילו תיקיות מותר לקרוא. כמה נתיבים מפרידים ב-; (ב-Windows)
+ALLOWED_INPUT_ROOTS = [
+    Path(p) for p in os.environ.get(
+        "PHOTO_ALLOWED_INPUTS",
+        str(Path.home() / "Pictures")).split(os.pathsep)
+    if p.strip()
 ]
 
 

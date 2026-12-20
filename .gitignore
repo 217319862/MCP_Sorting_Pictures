@@ -1,5 +1,25 @@
+# סביבה וירטואלית
 .venv/
+venv/
+
+# מטמון וקבצים שנוצרים אוטומטית
 __pycache__/
-.idea/
+*.pyc
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+
+# משתני סביבה והגדרות מקומיות (בכל מקרה לא אמורים להיות כאן סודות)
+.env
+.env.*
+
+# קבצי המערכת של השרת (לוג וביטול, תוכנית ממתינה)
 sort_log.json
 pending_plan.json
+
+# עורכים ומערכת הפעלה
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

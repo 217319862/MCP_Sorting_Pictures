@@ -55,7 +55,8 @@ def preview_sort(folder: str, mode: Literal["month", "events"] = "month", gap_ho
     to_check = [m["file"] for m in plan if m["date_source"] == "none"]
     events = sorted({m["event"] for m in plan if m.get("event")})
 
-    # מגבילים את גודל התוצאה, כדי לא להציף את ההקשר
+    LIMITS = {"events": 30, "examples": 20, "fallback": 50, "check": 50, "folders": 50}
+
     return {
         "ok": True,
         "mode": mode,
@@ -63,11 +64,21 @@ def preview_sort(folder: str, mode: Literal["month", "events"] = "month", gap_ho
         "gap_hours": gap_hours if mode == "events" else None,
         "total_files": len(plan),
         "skipped_non_media": skipped,
-        "by_folder": dict(by_folder),
-        "events": events[:30],
-        "examples": plan[:20],
-        "used_file_date_fallback": fallback[:50],
-        "need_manual_check": to_check[:50],
+        "by_folder": dict(list(by_folder.items())[:LIMITS["folders"]]),
+        "events": events[:LIMITS["events"]],
+        "examples": plan[:LIMITS["examples"]],
+        "used_file_date_fallback": fallback[:LIMITS["fallback"]],
+        "need_manual_check": to_check[:LIMITS["check"]],
+        "truncated": {
+            "by_folder": len(by_folder) > LIMITS["folders"],
+            "events": len(events) > LIMITS["events"],
+            "examples": len(plan) > LIMITS["examples"],
+            "used_file_date_fallback": len(fallback) > LIMITS["fallback"],
+            "need_manual_check": len(to_check) > LIMITS["check"],
+        },
+        "counts": {"used_file_date_fallback": len(fallback),
+                   "need_manual_check": len(to_check),
+                   "events": len(events)},
     }
 
 
@@ -97,8 +108,12 @@ def apply_sort(folder: str, mode: Literal["month", "events"] = "month", gap_hour
             "hint": "קודם להריץ preview_sort עם אותם folder, mode, gap_hours ו-calendar."}}
     moves, errors = result
     by_folder = Counter(str(Path(m["to"]).parent) for m in moves)
-    return {"ok": True, "moved": len(moves), "by_folder": dict(by_folder),
-            "failed": errors[:20]}
+    return {"ok": True, "moved": len(moves),
+            "by_folder": dict(list(by_folder.items())[:50]),
+            "failed": errors[:20],
+            "truncated": {"by_folder": len(by_folder) > 50,
+                          "failed": len(errors) > 20},
+            "failed_count": len(errors)}
 
 @mcp.tool()
 def undo_last() -> dict:
