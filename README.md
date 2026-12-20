@@ -84,7 +84,8 @@ npx @modelcontextprotocol/inspector .\.venv\Scripts\python.exe main.py
 ## חיבור ל-Claude Desktop
 
 מוסיפים לקובץ `claude_desktop_config.json` בתוך `mcpServers`:
-
+קובץ דוגמה מוכן להעתקה: [`claude_desktop_config.example.json`](claude_desktop_config.example.json).
+בלוק `env` מגדיר את תיקיית היעד ואת תיקיות הקלט המותרות (כמה נתיבים מפרידים ב-`;`).
 ```json
 {
   "mcpServers": {

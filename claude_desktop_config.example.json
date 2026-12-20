@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "photo-sorter": {
+      "command": "C:\\PATH\\TO\\PROJECT\\.venv\\Scripts\\python.exe",
+      "args": ["C:\\PATH\\TO\\PROJECT\\main.py"],
+      "env": {
+        "PHOTO_OUTPUT_ROOT": "C:\\PATH\\TO\\SORTED_PHOTOS",
+        "PHOTO_ALLOWED_INPUTS": "C:\\PATH\\TO\\INBOX;C:\\PATH\\TO\\ANOTHER_INBOX"
+      }
+    }
+  }
+}
