@@ -4,7 +4,11 @@
 הכול רץ מקומית: בלי API חיצוני, בלי עלות, והקבצים לא יוצאים מהמחשב.
 
 
-https://github.com/user-attachments/assets/f2f28d29-0133-4f32-ada4-b1b7dbdf2f70
+
+
+https://github.com/user-attachments/assets/4328e75e-b0e4-41e8-931e-6e8a452b3d2f
+
+
 
 
 ## הבעיה
